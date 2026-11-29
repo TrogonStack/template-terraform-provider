@@ -20,6 +20,6 @@ To start a new provider from this template:
 
 1. Create the new repository from this template.
 2. Rename `example` to the new provider's name everywhere it appears: the Go module path in `go.mod` and every import of it, the registry address in `main.go`, the provider type name and schema description in `internal/provider/provider.go`, the `provider-name` passed to `tfplugindocs` in `mise.toml`, `package-name` in `.github/release-please-config.json`, the example in `examples/provider/provider.tf`, and every mention of `terraform-provider-example` in this file and `AGENTS.md`.
-3. Update `.github/terraform-registry.json`'s `category` to whatever best describes the new provider in the Terraform Registry.
+3. Select the provider category when publishing in the Terraform Registry. The root `terraform-registry-manifest.json` declares the provider protocol used by release artifacts.
 4. Replace this README's description, the provider configuration example, and the "Resources" section as resources are added.
 5. Run `mise trust && mise run build` and confirm it is still green before the first commit.
