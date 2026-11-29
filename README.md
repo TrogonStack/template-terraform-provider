@@ -27,7 +27,3 @@ To start a new provider from this template:
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the development setup, test workflow, and release process.
-
-## License
-
-This template uses the [Apache License 2.0](LICENSE).
