@@ -30,4 +30,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the development setup, test workflow,
 
 ## License
 
-This template uses the [Apache License 2.0](LICENSE). Keep the [original MIT notice](licenses/template-MIT.txt) when redistributing the earlier template code.
+This template uses the [Apache License 2.0](LICENSE).
