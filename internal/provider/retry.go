@@ -29,14 +29,22 @@ func newRetryableClient(base http.RoundTripper) *http.Client {
 	}
 	client := retryablehttp.NewClient()
 	client.HTTPClient = &http.Client{
-		Timeout:   requestAttemptTimeout,
-		Transport: base,
+		Timeout:       requestAttemptTimeout,
+		Transport:     base,
+		CheckRedirect: rejectRedirect,
 	}
 	client.RetryMax = 5
 	client.CheckRetry = retryPolicy
 	client.ErrorHandler = retryablehttp.PassthroughErrorHandler
 	client.Logger = nil
-	return &http.Client{Transport: methodTaggingTransport{next: &retryablehttp.RoundTripper{Client: client}}}
+	return &http.Client{
+		Transport:     methodTaggingTransport{next: &retryablehttp.RoundTripper{Client: client}},
+		CheckRedirect: rejectRedirect,
+	}
+}
+
+func rejectRedirect(_ *http.Request, _ []*http.Request) error {
+	return http.ErrUseLastResponse
 }
 
 func retryPolicy(ctx context.Context, resp *http.Response, err error) (bool, error) {
